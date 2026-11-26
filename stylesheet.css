@@ -1,0 +1,1064 @@
+html{
+    scroll-behavior: smooth;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+ 
+body {
+    background-color: #0b324f;
+    color: #ededed;
+}
+ 
+/* ================= HEADER ================= */
+ 
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background: #051129;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+ 
+.logo {
+    font-size: 25px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    cursor: default;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+}
+ 
+/* NEW: hamburger icon, hidden by default (desktop), shown only on mobile below */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+}
+ 
+.navbar a {
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    margin-left: 35px;
+    transition: 0.3s;
+    opacity: 0;
+    animation: slideTop 0.5s ease forwards;
+}
+ 
+/* FIX: added rules for links 6 and 7 (Projects, Contact) — previously only 1-5 had a delay, now navbar has 7 links total */
+.navbar a:nth-child(1) { animation-delay: 0.2s; }
+.navbar a:nth-child(2) { animation-delay: 0.4s; }
+.navbar a:nth-child(3) { animation-delay: 0.6s; }
+.navbar a:nth-child(4) { animation-delay: 0.8s; }
+.navbar a:nth-child(5) { animation-delay: 1s; }
+.navbar a:nth-child(6) { animation-delay: 1.2s; }
+.navbar a:nth-child(7) { animation-delay: 1.4s; }
+ 
+.navbar a:hover {
+    color: #00fff0;
+}
+ 
+/* NEW: highlights whichever section is currently in view (class toggled by main.js) */
+.navbar a.active {
+    color: #00fff0;
+}
+ 
+/* NEW: mobile navbar dropdown, hidden until hamburger is clicked */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+ 
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #051129;
+        flex-direction: column;
+        align-items: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+ 
+    .navbar a {
+        margin: 15px 0;
+    }
+ 
+    /* JS adds this class when hamburger is clicked */
+    .navbar.active-menu {
+        max-height: 400px;
+    }
+}
+ 
+/* ================= HOME ================= */
+.home {
+    width: 100%;
+    /* OLD: height: 100vh;  ← this caused the gap on tall phone screens */
+    min-height: 650px;   /* NEW: fixed reasonable height instead of full screen height */
+    height: auto;
+    background-color: #0b324f no-repeat center / cover;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 10% 60px;   /* NEW: padding replaces vh-based centering */
+}
+ 
+/* ================= TEXT CONTENT ================= */
+ 
+.home-content {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;   /* IMPORTANT */
+    align-items: flex-start;
+}
+ 
+.home-content h3 {
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0.7s;
+}
+.home-content h3:nth-of-type(2){
+margin-bottom: 30px;
+animation: slideTop 1s ease forwards;
+animation-delay:0.7s ;
+}
+.home-content h3 span{
+color : #0ef;
+}
+ 
+.home-content h1 {
+    font-size: 50px;
+    font-weight: 700;
+    margin: 8px 0;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+    animation-delay: 1s;
+}
+ 
+.home-content p {
+    font-size: 18px;
+    margin-top: 12px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: 1s;
+}
+ 
+/* ================= SOCIAL ICONS ================= */
+ 
+.home-sci {
+    margin-top: 30px;
+    display: flex;
+    gap: 18px;
+}
+ 
+.home-sci a {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: 2px solid #00fff0;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #00fff0;
+    text-decoration: none;
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+    /* FIX: was var(--1), which doesn't exist — inline style sets --i, so this now actually staggers the icons */
+    animation-delay:calc(.2s*var(--i));
+    margin:30px 15px 30px 0;
+}
+ 
+.home-sci a:hover {
+    background: #00fff0;
+    color: #081b29;
+    box-shadow: 0 0 20px #00fff0;
+}
+ 
+/* NEW: row layout for the two home buttons */
+.home-btns {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+ 
+/* NEW: outline variant of btn-box, used for the Resume button */
+.btn-box.btn-outline {
+    background: transparent;
+    border: 2px solid #0ef;
+    color: #0ef;
+    box-shadow: none;
+}
+.btn-box.btn-outline:hover {
+    background: #00fff0;
+    color: #081b29;
+}
+ 
+/* ================= PROFILE IMAGE ================= */
+ 
+.profile-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(45deg, #00fff0, #a855f7);
+    box-shadow:
+        0 0 25px #00fff0,
+        0 0 50px #a855f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.about .profile-circle {
+    margin-top: 100px;
+    margin-left: 80px;
+    margin-bottom: 100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+}
+ 
+ 
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+ 
+/* ================= RESPONSIVE ================= */
+ 
+@media (max-width: 768px) {
+    .home {
+        flex-direction: column;
+        text-align: center;
+    }
+ 
+    .home-content {
+        align-items: center;
+    }
+ 
+    .home-sci {
+        justify-content: center;
+    }
+ 
+    .home-btns {
+        justify-content: center;
+    }
+ 
+    .profile-circle {
+        margin-top: 40px;
+    }
+}
+.btn-box{
+display: inline-block;
+padding: 12px 28px;
+background: #0ef;
+border-radius :40px;
+font-size: 16px;
+color: #081b29;
+letter-spacing: 1px;
+text-decoration: none;
+font-weight: 600;
+opacity: 0;
+    animation: slideTop 1s ease forwards;
+    animation-delay: 2s;
+    box-shadow: 0 0 5px #0ef,
+    0 0 25px #0ef
+}
+.btn-box:hover{
+background: #00fff0;
+    color: #081b29;
+    box-shadow: 0 0 20px #00fff0;
+}
+.about{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+/* FIX: removed old ".profile-circle ing" rule — that was a typo for "img" and never applied to anything.
+   Sizing for the About photo is already correctly handled by ".profile-circle img" above. */
+.about-text h2{
+margin-top: 100px;
+}
+.about-text h2{
+    font-size: 40px;
+}
+.about-text h2 span{
+    color:#00fff0
+}
+.about-text h4{
+margin-top: 170px;
+}
+.about-text h4{
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.7;
+    margin: 10px 0 15px;
+}
+.about-text p{
+    margin-bottom: 300px;
+}
+.about-text p{
+color: aliceblue;
+font-size: 18px;
+line-height: 1.6;
+margin-bottom: 25px;
+}
+ 
+/* NEW: LeetCode stats badge sizing */
+.leetcode-badge {
+    max-width: 380px;
+    width: 100%;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(0,255,240,0.2);
+}
+ 
+/* NEW: Certifications section, styled to match Services cards */
+.certifications {
+    padding: 50px 0;
+}
+ 
+.cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(259px,1fr));
+    grid-gap: 40px;
+    margin-top: 50px;
+}
+ 
+.cert-card {
+    background-color: transparent;
+    padding: 40px;
+    text-align: center;
+    border-radius: 20px;
+    transition: transform 0.5s;
+    box-shadow: 1px 1px 20px #012290f7,
+              1px 1px 40px #0053b8f7;
+}
+ 
+.cert-card:hover {
+    transform: translateY(-10px);
+}
+ 
+.cert-card i {
+    font-size: 45px;
+    color: #00eeff;
+    margin-bottom: 15px;
+}
+ 
+.cert-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+ 
+#services{
+color: aliceblue;
+font-size:20px;
+line-height: 1.4;
+margin-bottom: 4rem;
+}
+.sub-title{
+    text-align: center;
+    font-size: 60px;
+    padding-bottom: 70px;
+}
+.sub-title span{
+    color: #00fff0;
+}
+.container{
+    padding: 98px;
+}
+.services-list{
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(259px,1fr));
+grid-gap:40px;
+margin-top: 50px;
+}
+.services-list div {
+    background-color: transparent;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 13px;
+    border-right: 10px;
+    border-radius:20px;
+    transition: background 0.5s,transform 0.5s;
+    box-shadow: 1px 1px 20px #012290f7,
+              1px 1px 40px #0053b8f7
+}
+.services-list div i{
+    font-size:50px;
+    margin-bottom: 30px;
+}
+.service-list div h2{
+    font-size:30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.service-list div a{
+    text-decoration: none;
+    color: #000000;
+    font-size:12px;
+margin-top: 20px;
+display: inline-block;
+}
+.read{
+    display:inline-block;
+    padding:12px 28px;
+    background: #0ef;
+    border-radius: 40px;
+    font-size: 16px;
+    color: #081b29;
+    letter-spacing: 1px;
+    text-decoration:none;
+    font-weight: 600;
+    margin-top: 35px;
+    opacity:0;
+    animation: slideTop 1s ease forwards;
+    animation-delay: 2s;
+    box-shadow: 0 0 5px #0ef,
+    0 0 25px #0ef
+}
+.read:hover{
+    background: #00fff0;
+    color: #081b29;
+    box-shadow: 0 0 20px #00fff0;
+}
+.services-list div:hover{
+transform:translateY(-10px)
+}
+/* MAIN LAYOUT */
+.skills-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 10%;
+    gap: 50px;
+}
+ 
+/* LEFT SIDE */
+.container1 {
+    width: 50%;
+}
+ 
+.bar {
+    margin: 20px 0;
+}
+ 
+.bar p {
+    margin-bottom: 5px;
+}
+ 
+ 
+ 
+.progress {
+    background: #000;
+    height: 6px;
+    border-radius: 10px;
+    position: relative;
+}
+ 
+.progress span {
+    display: block;
+    height: 100%;
+    background: #00fff0;
+    border-radius: 10px;
+    position: relative;
+}
+ 
+/* FIXED percentage position */
+.progress span::after {
+    content: attr(data-percent);
+    position: absolute;
+    right: 0;
+    top: 12px;   /* 👈 THIS moves it DOWN */
+    font-size: 12px;
+    color: #fff;
+}
+ 
+/* RIGHT SIDE */
+.container2 {
+    width: 50%;
+}
+ 
+.circle-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 20px;
+}
+ 
+.circle-box {
+    text-align: center;
+}
+ 
+/* CIRCLE DESIGN */
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(#00fff0 0deg, #00fff0 calc(var(--percent) * 3.6deg), #000 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 18px;
+    font-weight: bold;
+    /* FIX: needed so ::before and ::after (which use position:absolute) position correctly inside the circle instead of relative to the page */
+    position: relative;
+}
+ 
+/* INNER CIRCLE */
+.circle::before {
+    content: "";
+    width: 90px;
+    height: 90px;
+    background: #0b324f;
+    border-radius: 50%;
+    position: absolute;
+}
+ 
+/* TEXT INSIDE */
+.circle::after {
+    content: attr(data-percent) "%";
+    position: absolute;
+}
+ 
+/* FINAL skills-section rule — this is the one that actually applies (later in file = wins) */
+.skills-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    align-items: stretch;   /* CHANGED from flex-start — makes both columns equal height so the shorter one doesn't look cut off */
+}
+ 
+.container1 {
+    width: 50%;
+}
+ 
+/* CHANGED: now a flex column so its content (heading + circles) can be positioned within the stretched height */
+.container2 {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+/* NEW: category headings inside Technical Skills */
+/* NEW: consistent heading style for "Technical Skills" / "Professional Skills" — 
+   this was missing entirely, which is why the two columns weren't aligning */
+.heading1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+.skill-category {
+    font-size: 16px;
+    color: #00fff0;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0,255,240,0.2);
+    padding-bottom: 5px;
+}
+ 
+/* removes extra top margin on the very first category heading */
+.Technical-bars .skill-category:first-child {
+    margin-top: 0;
+}
+ 
+/* NEW: tag-style layout for tools/IDEs (no progress bar, just a pill) */
+.tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+ 
+.tool-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,255,240,0.08);
+    border: 1px solid rgba(0,255,240,0.3);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+ 
+.tool-tag i {
+    font-size: 18px;
+}
+ 
+/* ================= PROJECT SECTION ================= */
+ 
+#projects{
+    padding: 100px 10%;
+}
+ 
+.project-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+ 
+.project-card{
+    background: #112e42;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0,255,240,0.3);
+    transition: 0.4s;
+}
+ 
+.project-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #00fff0;
+}
+ 
+.project-card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+ 
+.project-info{
+    padding: 20px;
+}
+ 
+.project-info h3{
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+ 
+.project-info p{
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+ 
+.project-btn{
+    display: inline-block;
+    padding: 10px 20px;
+    background: #00fff0;
+    color: #081b29;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+ 
+.project-btn:hover{
+    box-shadow: 0 0 20px #00fff0;
+}
+/* ================= CONTACT SECTION ================= */
+ 
+.contact{
+    padding: 100px 10%;
+}
+ 
+.contact-container{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 50px;
+    align-items: center;
+}
+ 
+.contact-text h2{
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+ 
+.contact-text p{
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+ 
+.contact-list li{
+    list-style: none;
+    margin: 15px 0;
+    font-size: 16px;
+}
+ 
+.contact-list i{
+    color: #00fff0;
+    margin-right: 10px;
+    font-size: 20px;
+}
+ 
+.contact-icons{
+    margin-top: 25px;
+}
+ 
+.contact-icons a{
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #00fff0;
+    border-radius: 50%;
+    color: #00fff0;
+    text-decoration: none;
+    margin-right: 15px;
+    transition: .3s;
+}
+ 
+.contact-icons a:hover{
+    background: #00fff0;
+    color: #081b29;
+    box-shadow: 0 0 20px #00fff0;
+}
+ 
+.contact-form form{
+    display: flex;
+    flex-direction: column;
+}
+ 
+.contact-form form input,
+.contact-form form textarea{
+    border: none;
+    outline: none;
+    background: #112e42;
+    color: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+ 
+.contact-form textarea{
+    resize: none;
+}
+ 
+.send{
+    width: fit-content;
+    padding: 12px 28px;
+    background: #00fff0;
+    color: #081b29;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+ 
+.send:hover{
+    box-shadow: 0 0 20px #00fff0;
+}
+ 
+/* NEW: styling for the success/error message under the contact form */
+#formStatus {
+    margin-top: 10px;
+    font-size: 14px;
+    min-height: 20px;
+}
+ 
+/* Mobile Responsive */
+ 
+@media(max-width:768px){
+ 
+    .contact-container{
+        grid-template-columns: 1fr;
+    }
+ 
+}
+ 
+/* NEW: scroll-reveal animation — sections start hidden/shifted down, then fade+slide in when scrolled into view */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+ 
+.reveal.active-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+ 
+/* NEW: floating "back to top" button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: #00fff0;
+    color: #081b29;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: 0.3s;
+    z-index: 99;
+}
+ 
+/* JS adds this class once user scrolls down 400px */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+ 
+.back-to-top:hover {
+    box-shadow: 0 0 20px #00fff0;
+}
+ 
+ 
+@keyframes slideRight{
+0%{
+    transform:translateX(-100px) ;
+    opacity: 0;
+}
+100%{
+    transform:translateX(0px) ;
+    opacity: 1;
+}
+}
+@keyframes slideLeft{
+0%{
+    transform:translateX(100px) ;
+    opacity: 0;
+}
+100%{
+    transform:translateX(0px) ;
+    opacity: 1;
+}
+}
+@keyframes slideTop{
+0%{
+    transform:translateY(-100px) ;
+    opacity: 0;
+}
+100%{
+    transform:translateY(0px) ;
+    opacity: 1;
+}
+}
+@keyframes slideBottom{
+0%{
+    transform:translateY(-100px) ;
+    opacity: 0;
+}
+100%{
+    transform:translateY(0px) ;
+    opacity: 1;
+}
+}
+/* ================= MOBILE RESPONSIVE FIXES ================= */
+/* NEW: these rules only apply on screens 768px wide or smaller (phones/small tablets) */
+ 
+@media (max-width: 768px) {
+ 
+    /* FIX: About section — switch from 2-column grid to single stacked column */
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 0 20px;
+    }
+ 
+    .about .profile-circle {
+        margin: 40px auto;
+        width: 220px;
+        height: 220px;
+    }
+ 
+    .about-text h2 {
+        margin-top: 40px;
+        font-size: 30px;
+    }
+ 
+    .about-text h4 {
+        margin-top: 20px;
+    }
+ 
+    .about-text p {
+        margin-bottom: 25px;
+        font-size: 16px;
+    }
+ 
+    /* FIX: reduce excessive container padding that was eating the whole screen width */
+    .container {
+        padding: 40px 20px;
+    }
+ 
+    /* FIX: shrink oversized section titles so they don't wrap awkwardly */
+    .sub-title {
+        font-size: 36px;
+        padding-bottom: 40px;
+    }
+ 
+    /* FIX: Skills section — stack Technical and Professional skills instead of side-by-side */
+    .skills-section {
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+ 
+    .container1,
+    .container2 {
+        width: 100%;
+    }
+ 
+    /* FIX: shrink skill circles slightly so 2-per-row still fits comfortably */
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+ 
+    .circle::before {
+        width: 75px;
+        height: 75px;
+    }
+ 
+    /* FIX: shrink home heading so it doesn't overflow small screens */
+    .home-content h1 {
+        font-size: 36px;
+    }
+ 
+    /* FIX: LeetCode badge fits narrower screens without overflowing */
+    .leetcode-badge {
+        max-width: 100%;
+    }
+ 
+    /* NEW: shrink cert cards and services cards padding for mobile */
+    .cert-card,
+    .services-list div {
+        padding: 25px;
+    }
+}
+ 
+/* NEW: extra breakpoint for very small phones (under 480px) */
+@media (max-width: 480px) {
+    .home-content h1 {
+        font-size: 30px;
+    }
+ 
+    .sub-title {
+        font-size: 28px;
+    }
+}
+ 
+/* FINAL mobile overrides — Home and About kept side-by-side like desktop, scaled down */
+@media (max-width: 768px) {
+ 
+    .home {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+        align-items: center;
+        padding: 90px 5% 0;
+        height: auto;
+        padding-bottom: 40px;
+    }
+ 
+    .home-content {
+        align-items: flex-start;
+        max-width: 55%;
+    }
+ 
+    .home-content h1 {
+        font-size: 22px;
+    }
+ 
+    .home-content h3 {
+        font-size: 14px;
+    }
+ 
+    .home-content p {
+        font-size: 12px;
+    }
+ 
+    .home-sci {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+ 
+    .home-sci a {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+        margin: 10px 5px 10px 0;
+    }
+ 
+    .home-btns {
+        flex-direction: column;
+        gap: 8px;
+    }
+ 
+    .btn-box {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+ 
+    .home .profile-circle {
+        width: 120px;
+        height: 120px;
+        margin: 0;
+    }
+ 
+    .about {
+        grid-template-columns: 90px 1fr;
+        text-align: left;
+        padding: 40px 6%;
+        align-items: start;
+        gap: 15px;
+        overflow-x: hidden;
+    }
+ 
+    .about .profile-circle {
+        width: 90px;
+        height: 90px;
+        margin: 60px 0 0 0;
+        flex-shrink: 0;
+    }
+ 
+    .about-text {
+        min-width: 0;
+    }
+ 
+    .about-text h2 {
+        margin-top: 0;
+        font-size: 20px;
+        line-height: 1.3;
+    }
+ 
+    .about-text h4 {
+        margin-top: 10px;
+        font-size: 13px;
+    }
+ 
+    .about-text p {
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        word-wrap: break-word;
+    }
+ 
+    .leetcode-badge,
+    .about-text .btn-box {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        margin-top: 10px;
+    }
+}

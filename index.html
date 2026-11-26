@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=1200">
+    <title>Portfolio</title>
+
+    <!-- NEW: SEO meta tags so link previews look good when shared on WhatsApp/LinkedIn etc -->
+    <meta name="description" content="Ardhendu Pariya — AI & ML enthusiast, DSA-driven problem solver and aspiring Software Engineer. View my projects, skills and get in touch.">
+    <meta property="og:title" content="Ardhendu Pariya | Portfolio">
+    <meta property="og:description" content="AI & ML enthusiast | DSA-driven problem solver | Aspiring Software Engineer">
+    <meta property="og:image" content="myphoto.jpeg">
+    <meta property="og:type" content="website">
+
+    <!-- NEW: Favicon — put a favicon.ico file in your project folder (any free favicon generator works) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="stylesheet.css">
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="#" class="logo">Portfolio</a>
+
+    <!-- NEW: hamburger icon, only visible on mobile (see CSS), toggles the navbar -->
+    <div class="hamburger" id="hamburger">
+        <i class='bx bx-menu'></i>
+    </div>
+
+    <!-- NEW: added id="navbar" so JS can toggle it open/closed on mobile -->
+    <!-- NEW: added Certifications link; nth-child delays in CSS updated to match 7 links now -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" style="--i:1" class="active">Home</a>
+        <a href="#about" style="--i:2">About</a>
+        <a href="#certifications" style="--i:3">Certifications</a>
+        <a href="#services" style="--i:4">Services</a>
+        <a href="#skills" style="--i:5">Skill</a>
+        <a href="#projects" style="--i:6">Projects</a>
+        <a href="#contact" style="--i:7">Contact</a>
+    </nav>
+</header>
+
+<section class="home" id="home">
+
+    <!-- LEFT CONTENT -->
+    <div class="home-content">
+        <h3>Hello, It's Me</h3>
+        <h1>Ardhendu Pariya</h1>
+        <h3>And I'm an <span class="text"></span></h3>
+        <p>AI & ML enthusiast | DSA-driven problem solver | Aspiring Software Engineer</p>
+
+        <!-- SOCIAL ICONS (FIXED POSITION) -->
+        <div class="home-sci">
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1Lbusm4Pj5/"
+               target="_blank"
+               style="--i:7">
+               <i class='bx bxl-facebook'></i>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/ardhendu2005?igsh=MXF0NjE2MG5sNHQ4dw=="
+               target="_blank"
+               style="--i:8">
+               <i class='bx bxl-instagram'></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/ardhendu-pariya-567b4835b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+               target="_blank"
+               style="--i:9">
+               <i class='bx bxl-linkedin'></i>
+            </a>
+
+            <!-- LeetCode -->
+            <a href="https://leetcode.com/u/Ardhendu240/"
+               target="_blank"
+               style="--i:10">
+               <svg viewBox="0 0 128 128" width="20" height="20" fill="currentColor">
+                 <path d="M117.555 76.558c0-3.957-3.008-7.178-6.72-7.178H57.159c-3.712 0-6.72 3.221-6.72 7.178 0 3.958 3.002 7.18 6.72 7.18h53.676c3.712.005 6.72-3.217 6.72-7.18"/>
+                 <path d="m18.79 96.996 23.003 23.26c5.19 5.221 12.363 7.744 20.283 7.744s15.094-2.73 20.294-7.968l13.803-14.065c2.72-2.741 2.624-7.28-.208-10.133-2.832-2.854-7.333-2.95-10.048-.208L71.645 109.53c-2.465 2.49-5.878 3.53-9.649 3.53s-7.179-1.04-9.653-3.53L29.419 86.26c-2.47-2.49-3.712-6.133-3.712-9.936s1.243-7.238 3.712-9.728l22.854-23.361c2.47-2.49 5.952-3.44 9.718-3.44s7.179 1.04 9.648 3.53l14.273 13.9c2.72 2.746 7.221 2.65 10.053-.203 2.832-2.859 2.928-7.398.208-10.14L82.37 32.825a26.64 26.64 0 0 0-12.758-7.094l-.18-.037 13.05-13.35c2.73-2.741 2.635-7.285-.197-10.139S74.945-.74 72.22 2.002L18.79 55.87c-5.19 5.237-7.905 12.464-7.905 20.454S13.6 91.77 18.79 96.996"/>
+                 <path d="M43.5 121.674a11.3 11.3 0 0 1-2.528-1.925c-7.078-7.11-14.187-14.187-21.249-21.318C9.115 87.721 7.445 72.1 15.531 59.39a32 32 0 0 1 4.475-5.355L71.33 2.605c3.333-3.34 7.99-3.478 11.088-.358 2.987 3.003 2.81 7.76-.416 11.019-4.101 4.139-8.208 8.267-12.315 12.4-.219.651-.747 1.067-1.2 1.531-4.603 4.672-9.334 9.222-13.872 13.963-.592.619-1.398.992-1.984 1.627-7.59 7.59-15.27 15.094-22.753 22.784-6.054 6.225-5.85 15.67.363 22.012 6.976 7.125 14.075 14.134 21.126 21.195.357.357.725.704 1.088 1.056 2.496 1.616 2.528 6.667.976 8.912-1.712 2.48-3.947 4-7.11 3.883-1.061-.032-1.936-.458-2.821-.955"/>
+               </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/ByteByArdhendu"
+               target="_blank"
+               style="--i:11">
+               <i class='bx bxl-github'></i>
+            </a>
+
+        </div>
+
+        <!-- NEW: wrapped both buttons in a flex row, added a Resume download button -->
+        <div class="home-btns">
+            <a href="#about" class="btn-box">More About Me</a>
+            <!-- NEW: replace resume.pdf with your actual resume file placed in the project folder -->
+            <a href="Ardhendu_Resume.pdf" download class="btn-box btn-outline">Download Resume</a>
+        </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="profile-circle">
+        <img src="myphoto.jpeg" alt="Ardhendu">
+    </div>
+</section>
+
+<!-- NEW: class="reveal" added to sections below so they fade in on scroll (handled in main.js) -->
+<section class="about reveal" id="about">
+    <div class="profile-circle">
+        <img src="myphoto.jpeg" alt="Ardhendu">
+    </div>
+    <div class="about-text">
+        <h2>About<span>Me</span></h2>
+        <h4>AI ML Engineer</h4>
+        <p>I am an AI & Machine Learning enthusiast with a strong interest in Data Structures and Algorithms.
+             Currently pursuing Information Technology, I focus on building efficient, scalable solutions using Python and Java.
+              I am highly motivated, quick to learn, and eager to gain hands-on experience through internships and real-world projects. </p>
+
+        <!-- NEW: LeetCode stats badge — auto-updates from your LeetCode profile, no signup needed -->
+        <img src="https://leetcard.jacoblin.cool/Ardhendu240?theme=dark&font=Poppins&ext=heatmap"
+             alt="LeetCode Stats" class="leetcode-badge">
+
+              <br> <br>
+              <a href="#" class="btn-box">More About Me</a>
+    </div>
+</section>
+
+<!-- NEW: Certifications section — duplicate .cert-card for each certificate you have -->
+<section class="certifications reveal" id="certifications">
+    <div class="container">
+        <h1 class="sub-title">My <span>Certifications</span></h1>
+        <div class="cert-list">
+
+            <!-- Copy this block for every certificate, then edit the text -->
+            <div class="cert-card">
+                <i class='bx bxs-certification'></i>
+                <h3>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h3>
+                <p>Oracle — 2025</p>
+                <a href="Ai profesional.pdf" download class="btn-box btn-outline">Check the Certificate</a>
+            </div>
+
+            <div class="cert-card">
+                <i class='bx bxs-certification'></i>
+                <h3>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h3>
+                <p>Oracle — 2025</p>
+                <a href="Oracal Associate ai certificate.pdf" download class="btn-box btn-outline">Check the Certificate </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="services reveal" id="services">
+    <div class="container">
+        <h1 class="sub-title">My <span>Services</span></h1>
+
+        <div class="services-list">
+
+            <div>
+                <i class="bx bx-code" style="color:#00eeff;"></i>
+                <h2>UI/UX Design</h2>
+                <p>
+                    Scalable solutions using Python and Java.
+                    Highly motivated and eager to gain real-world experience.
+                </p>
+                <a href="#" class="read">Learn More</a>
+            </div>
+
+            <div>
+                <i class='bx bx-code-block' style="color:#00eeff;"></i>
+                <h2>Data Analytics </h2>
+                <p>
+                    Solving problems, Extracting value and Effective storytelling
+                </p>
+                <a href="#" class="read">Learn More</a>
+            </div>
+
+
+            <div>
+                <i class='bx bx-brain' style="color:#00eeff;"></i>
+                <h2>AI Integration</h2>
+                <p>
+                    Clean and scalable applications with optimized performance.
+                </p>
+                <a href="#" class="read">Learn More</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<h1 class="sub-title">My <span>Skills</span></h1>
+
+<section id="skills" class="reveal">
+
+    <div class="skills-section">
+
+        <!-- 🔵 LEFT SIDE: TECHNICAL SKILLS -->
+        <div class="container1">
+            <h1 class="heading1">Technical Skills</h1>
+
+            <div class="Technical-bars">
+
+    <!-- ============ PROGRAMMING LANGUAGES ============ -->
+    <h4 class="skill-category">Programming Languages</h4>
+
+    <div class="bar">
+        <p><i class='bx bxl-python' style="color:#3776AB;"></i> Python</p>
+        <div class="progress">
+            <span style="width:50%" data-percent="50%"></span>
+        </div>
+    </div>
+
+    <div class="bar">
+        <p><i class='bx bxl-java' style="color:#f0db4f;"></i> Java</p>
+        <div class="progress">
+            <span style="width:85%" data-percent="85%"></span>
+        </div>
+    </div>
+
+    <div class="bar">
+        <p><i class="devicon-c-plain colored"></i> C</p>
+        <div class="progress">
+            <span style="width:60%" data-percent="60%"></span>
+        </div>
+    </div>
+
+    <!-- ============ WEB DEVELOPMENT ============ -->
+    <h4 class="skill-category">Web Development</h4>
+
+    <div class="bar">
+        <p><i class='bx bxl-html5' style="color:#e34c26;"></i> HTML</p>
+        <div class="progress">
+            <span style="width:90%" data-percent="90%"></span>
+        </div>
+    </div>
+
+    <div class="bar">
+        <p><i class='bx bxl-css3' style="color:#264de4;"></i> CSS</p>
+        <div class="progress">
+            <span style="width:60%" data-percent="60%"></span>
+        </div>
+    </div>
+
+    <!-- ============ DATA ANALYSIS LIBRARIES ============ -->
+    <h4 class="skill-category">Data Analysis Libraries</h4>
+
+    <div class="bar">
+        <p><i class='bx bxl-python' style="color:#4dabcf;"></i> NumPy</p>
+        <div class="progress">
+            <span style="width:70%" data-percent="70%"></span>
+        </div>
+    </div>
+
+    <div class="bar">
+        <p><i class='bx bxl-python' style="color:#150458;"></i> Pandas</p>
+        <div class="progress">
+            <span style="width:70%" data-percent="70%"></span>
+        </div>
+    </div>
+
+    <!-- ============ DATABASE ============ -->
+    <h4 class="skill-category">Database</h4>
+
+    <div class="bar">
+        <p><i class="devicon-mysql-plain colored"></i> MySQL</p>
+        <div class="progress">
+            <span style="width:75%" data-percent="75%"></span>
+        </div>
+    </div>
+
+    <!-- ============ TOOLS & IDEs ============ -->
+    <h4 class="skill-category">Tools & IDEs</h4>
+
+    <div class="tools-list">
+        <span class="tool-tag"><i class="devicon-jupyter-plain colored"></i> Jupyter Lab</span>
+        <span class="tool-tag"><i class="devicon-vscode-plain colored"></i> VS Code</span>
+    </div>
+
+</div>
+        </div>
+
+        <!-- 🔵 RIGHT SIDE: PROFESSIONAL SKILLS -->
+        <div class="container2">
+            <h1 class="heading1">Professional Skills</h1>
+
+            <div class="circle-container">
+
+                <div class="circle-box">
+                    <div class="circle" data-percent="90">
+                        <span class="number">0%</span>
+                    </div>
+                    <p>Creativity</p>
+                </div>
+
+                <div class="circle-box">
+                    <div class="circle" data-percent="65">
+                        <span class="number">0%</span>
+                    </div>
+                    <p>Communication</p>
+                </div>
+
+                <div class="circle-box">
+                    <div class="circle" data-percent="75">
+                        <span class="number">0%</span>
+                    </div>
+                    <p>Problem Solving</p>
+                </div>
+
+                <div class="circle-box">
+                    <div class="circle" data-percent="85">
+                        <span class="number">0%</span>
+                    </div>
+                    <p>Teamwork</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <!-- ================= PROJECT SECTION ================= -->
+    <section id="projects" class="reveal">
+
+        <h1 class="sub-title">My <span>Projects</span></h1>
+
+        <div class="project-container">
+
+            <!-- PROJECT 1 -->
+            <!-- NOTE: replace 5757453.jpg with a real screenshot of this project, and href="#" with your live/GitHub link -->
+            <div class="project-card">
+                <img src="Screenshot 2026-09-23 013634.png" alt="AI Chatbot project screenshot">
+
+                <div class="project-info">
+                    <h3>The Event View</h3>
+                    <p>
+                        A simple Website built using HTML,CSS,J.S.
+                    </p>
+                    <a href="https://the-eventview-ardhendu.netlify.app" target="_blank" rel="noopener noreferrer" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+                <img src="Screenshot 2026-09-23 014415.png" alt="Portfolio Website project screenshot">
+
+                <div class="project-info">
+                    <h3>Portfolio Website</h3>
+                    <p>
+                        Responsive personal portfolio using HTML, CSS and JavaScript.
+                    </p>
+                    <a href="#" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+                <img src="5757453.jpg" alt="Weather App project screenshot">
+
+                <div class="project-info">
+                    <h3>Weather App</h3>
+                    <p>
+                        Weather forecast application using API integration.
+                    </p>
+                    <a href="#" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--
+    =========================================================
+    HOW TO ADD YOUR OWN PROJECT LATER
+
+    1. Copy any project-card block.
+    2. Change image: src="your-image.jpg"
+    3. Change title: <h3>Your Project Name</h3>
+    4. Change description: <p>Your Project Description</p>
+    5. Add GitHub or Live Link: <a href="YOUR_LINK">View Project</a>
+    6. Paste another project-card inside project-container.
+    =========================================================
+    -->
+</section>
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="contact reveal" id="contact">
+
+    <h1 class="sub-title">Contact <span>Me</span></h1>
+
+    <div class="contact-container">
+
+        <!-- LEFT SIDE -->
+        <div class="contact-text">
+
+            <h2>Let's Work Together</h2>
+
+            <p>
+                I am currently looking for internship opportunities,
+                freelance projects, and collaborations in AI, Machine Learning,
+                Web Development, and Software Engineering.
+            </p>
+
+            <!-- FIX: <li> tags now correctly wrapped in a <ul> (was invalid HTML before) -->
+            <ul class="contact-list">
+
+                <li>
+                    <i class='bx bxs-send'></i>
+                    ardhendupariya@gmail.com
+                </li>
+
+                <li>
+                    <i class='bx bxs-phone'></i>
+                    +91 9547854803
+                </li>
+
+                <li>
+                    <i class='bx bxs-map'></i>
+                    West Bengal, India
+                </li>
+
+            </ul>
+
+            <div class="contact-icons">
+                <a href="https://www.facebook.com/share/1Lbusm4Pj5/" target="_blank"><i class='bx bxl-facebook'></i></a>
+                <a href="https://www.instagram.com/ardhendu2005?igsh=MXF0NjE2MG5sNHQ4dw==" target="_blank"><i class='bx bxl-instagram'></i></a>
+                <a href="https://www.linkedin.com/in/ardhendu-pariya-567b4835b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class='bx bxl-linkedin'></i></a>
+
+                <!-- LeetCode -->
+                <a href="https://leetcode.com/u/Ardhendu240/" target="_blank">
+                   <svg viewBox="0 0 128 128" width="20" height="20" fill="currentColor">
+                     <path d="M117.555 76.558c0-3.957-3.008-7.178-6.72-7.178H57.159c-3.712 0-6.72 3.221-6.72 7.178 0 3.958 3.002 7.18 6.72 7.18h53.676c3.712.005 6.72-3.217 6.72-7.18"/>
+                     <path d="m18.79 96.996 23.003 23.26c5.19 5.221 12.363 7.744 20.283 7.744s15.094-2.73 20.294-7.968l13.803-14.065c2.72-2.741 2.624-7.28-.208-10.133-2.832-2.854-7.333-2.95-10.048-.208L71.645 109.53c-2.465 2.49-5.878 3.53-9.649 3.53s-7.179-1.04-9.653-3.53L29.419 86.26c-2.47-2.49-3.712-6.133-3.712-9.936s1.243-7.238 3.712-9.728l22.854-23.361c2.47-2.49 5.952-3.44 9.718-3.44s7.179 1.04 9.648 3.53l14.273 13.9c2.72 2.746 7.221 2.65 10.053-.203 2.832-2.859 2.928-7.398.208-10.14L82.37 32.825a26.64 26.64 0 0 0-12.758-7.094l-.18-.037 13.05-13.35c2.73-2.741 2.635-7.285-.197-10.139S74.945-.74 72.22 2.002L18.79 55.87c-5.19 5.237-7.905 12.464-7.905 20.454S13.6 91.77 18.79 96.996"/>
+                     <path d="M43.5 121.674a11.3 11.3 0 0 1-2.528-1.925c-7.078-7.11-14.187-14.187-21.249-21.318C9.115 87.721 7.445 72.1 15.531 59.39a32 32 0 0 1 4.475-5.355L71.33 2.605c3.333-3.34 7.99-3.478 11.088-.358 2.987 3.003 2.81 7.76-.416 11.019-4.101 4.139-8.208 8.267-12.315 12.4-.219.651-.747 1.067-1.2 1.531-4.603 4.672-9.334 9.222-13.872 13.963-.592.619-1.398.992-1.984 1.627-7.59 7.59-15.27 15.094-22.753 22.784-6.054 6.225-5.85 15.67.363 22.012 6.976 7.125 14.075 14.134 21.126 21.195.357.357.725.704 1.088 1.056 2.496 1.616 2.528 6.667.976 8.912-1.712 2.48-3.947 4-7.11 3.883-1.061-.032-1.936-.458-2.821-.955"/>
+                   </svg>
+                </a>
+
+                <a href="https://github.com/ByteByArdhendu" target="_blank"><i class='bx bxl-github'></i></a>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="contact-form">
+
+            <!-- NEW: form now posts to Formspree so submissions actually reach your email -->
+            <!-- Go to formspree.io, create a free form, and replace YOUR_FORM_ID below with the ID they give you -->
+            <form action="https://formspree.io/f/xkjwobpe" method="POST">
+
+                <input type="text" name="name" placeholder="Enter Your Name" required>
+
+                <input type="email" name="email" placeholder="Enter Your Email" required>
+
+                <input type="text" name="subject" placeholder="Enter Subject">
+
+                <textarea
+                    name="message"
+                    cols="40"
+                    rows="10"
+                    placeholder="Enter Your Message"
+                    required></textarea>
+
+                <input type="submit" value="Submit" class="send">
+
+                <!-- NEW: success/error message shows here after submit -->
+                <p id="formStatus"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEW: Back to top button, shows after scrolling down (see CSS + main.js) -->
+<div class="back-to-top" id="backToTop">
+    <i class='bx bx-up-arrow-alt'></i>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
